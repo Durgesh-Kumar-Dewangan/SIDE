@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>ScreenStudio.Tests</RootNamespace>
+    <AssemblyName>ScreenStudio.Tests</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ScreenStudio.Core\ScreenStudio.Core.csproj" />
+    <ProjectReference Include="..\ScreenStudio.Editor\ScreenStudio.Editor.csproj" />
+    <ProjectReference Include="..\ScreenStudio.Effects\ScreenStudio.Effects.csproj" />
+  </ItemGroup>
+</Project>

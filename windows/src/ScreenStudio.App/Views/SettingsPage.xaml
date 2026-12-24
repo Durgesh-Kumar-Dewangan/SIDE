@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="ScreenStudio.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{StaticResource StudioCanvasVoidBrush}">
+
+    <Grid Padding="32,28" MaxWidth="760">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12" Margin="0,0,0,20">
+            <Button Content="← Back"
+                    Style="{StaticResource StudioSecondaryButtonStyle}"
+                    Command="{x:Bind ViewModel.NavigateBackCommand}" />
+            <TextBlock Text="Preferences"
+                       FontSize="22"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center"
+                       Foreground="{StaticResource StudioTextPrimaryBrush}" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="14">
+                <Border Style="{StaticResource StudioCardBorderStyle}">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Projects &amp; Recovery" Style="{StaticResource StudioSectionTitleStyle}" />
+                        <TextBox Header="Projects folder"
+                                 Text="{x:Bind ViewModel.ProjectsDirectory, Mode=TwoWay}" />
+                        <ToggleSwitch Header="Enable 2-second crash recovery autosave"
+                                      IsOn="{x:Bind ViewModel.CrashRecoveryEnabled, Mode=TwoWay}" />
+                        <ToggleSwitch Header="Hide desktop icons during recording"
+                                      IsOn="{x:Bind ViewModel.DefaultHideDesktopIcons, Mode=TwoWay}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource StudioCardBorderStyle}">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Recording Shortcut" Style="{StaticResource StudioSectionTitleStyle}" />
+                        <TextBox Header="Global start / stop hotkey"
+                                 Text="{x:Bind ViewModel.GlobalRecordShortcut, Mode=TwoWay}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource StudioCardBorderStyle}">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Export &amp; External APIs" Style="{StaticResource StudioSectionTitleStyle}" />
+                        <TextBox Header="FFmpeg executable path (for Milestone 7 MP4/GIF export)"
+                                 Text="{x:Bind ViewModel.FfmpegExecutablePath, Mode=TwoWay}" />
+                        <TextBox Header="Unsplash API Key (optional — required for live Unsplash search)"
+                                 Text="{x:Bind ViewModel.UnsplashApiKey, Mode=TwoWay}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource StudioCardBorderStyle}">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Privacy" Style="{StaticResource StudioSectionTitleStyle}" />
+                        <ToggleSwitch Header="Opt out of usage analytics"
+                                      IsOn="{x:Bind ViewModel.AnalyticsOptOut, Mode=TwoWay}" />
+                        <TextBlock Text="Recordings, projects, and transcripts stay strictly local on your Windows device."
+                                   Style="{StaticResource StudioCaptionTextStyle}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12" Margin="0,16,0,0">
+            <Button Content="Save Preferences"
+                    Style="{StaticResource StudioPrimaryButtonStyle}"
+                    Command="{x:Bind ViewModel.SaveCommand}" />
+            <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
+                       VerticalAlignment="Center"
+                       Style="{StaticResource StudioCaptionTextStyle}" />
+        </StackPanel>
+    </Grid>
+</Page>

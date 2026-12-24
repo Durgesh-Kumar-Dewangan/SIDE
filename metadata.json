@@ -1,0 +1,8 @@
+{
+  "name": "Remix Surface Studio",
+  "description": "Independent Windows screen recording and non-destructive video editor inspired by Studio workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

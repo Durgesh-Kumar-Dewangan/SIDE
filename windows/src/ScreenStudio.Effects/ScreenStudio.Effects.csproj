@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>ScreenStudio.Effects</RootNamespace>
+    <AssemblyName>ScreenStudio.Effects</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ScreenStudio.Core\ScreenStudio.Core.csproj" />
+  </ItemGroup>
+</Project>

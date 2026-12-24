@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>ScreenStudio.Editor</RootNamespace>
+    <AssemblyName>ScreenStudio.Editor</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ScreenStudio.Core\ScreenStudio.Core.csproj" />
+  </ItemGroup>
+</Project>

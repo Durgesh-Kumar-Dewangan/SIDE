@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="ScreenStudio.App.Windows.RecordingBarWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Recording Bar">
+
+    <Grid Background="{StaticResource StudioCanvasVoidBrush}" Padding="16">
+        <StackPanel Spacing="10" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <!-- Floating frosted dark capsule bar matching v-recording -->
+            <Border Background="{StaticResource StudioInspectorBrush}"
+                    BorderBrush="{StaticResource StudioBorderSubtleBrush}"
+                    BorderThickness="1"
+                    CornerRadius="18"
+                    Padding="12,8">
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Button x:Name="CloseButton"
+                            Content="✕"
+                            Style="{StaticResource StudioIconButtonStyle}"
+                            Click="OnCloseClicked"
+                            ToolTipService.ToolTip="Close recording bar" />
+
+                    <!-- Group 1: Capture Target -->
+                    <Button Content="Display" Style="{StaticResource StudioSecondaryButtonStyle}" Click="OnDisplayClicked" />
+                    <Button Content="Window" Style="{StaticResource StudioSecondaryButtonStyle}" Click="OnWindowClicked" />
+                    <Button Content="Area" Style="{StaticResource StudioSecondaryButtonStyle}" Click="OnAreaClicked" />
+                    <Button Content="Device" Style="{StaticResource StudioSecondaryButtonStyle}" Click="OnDeviceClicked"
+                            ToolTipService.ToolTip="USB iOS recording is unsupported natively on Windows" />
+
+                    <Rectangle Width="1" Height="26" Fill="{StaticResource StudioBorderSubtleBrush}" Margin="4,0" />
+
+                    <!-- Group 2: Inputs -->
+                    <DropDownButton Content="{x:Bind ViewModel.SelectedCameraLabel, Mode=OneWay}">
+                        <DropDownButton.Flyout>
+                            <MenuFlyout>
+                                <MenuFlyoutSubItem Text="Max camera resolution">
+                                    <MenuFlyoutItem Text="720p" />
+                                    <MenuFlyoutItem Text="1080p" />
+                                    <MenuFlyoutItem Text="4K" />
+                                </MenuFlyoutSubItem>
+                                <ToggleMenuFlyoutItem Text="Hide camera preview"
+                                                      IsChecked="{x:Bind ViewModel.HideCameraPreview, Mode=TwoWay}" />
+                                <MenuFlyoutSeparator />
+                                <MenuFlyoutItem Text="Don't record camera" />
+                            </MenuFlyout>
+                        </DropDownButton.Flyout>
+                    </DropDownButton>
+
+                    <StackPanel Spacing="2">
+                        <DropDownButton Content="{x:Bind ViewModel.SelectedMicLabel, Mode=OneWay}">
+                            <DropDownButton.Flyout>
+                                <MenuFlyout>
+                                    <ToggleMenuFlyoutItem Text="Reduce noise and normalize volume"
+                                                          IsChecked="{x:Bind ViewModel.ReduceNoiseAndNormalize, Mode=TwoWay}" />
+                                    <ToggleMenuFlyoutItem Text="Disable auto gain control"
+                                                          IsChecked="{x:Bind ViewModel.DisableAutoGainControl, Mode=TwoWay}" />
+                                    <MenuFlyoutSeparator />
+                                    <MenuFlyoutItem Text="Don't record microphone" />
+                                </MenuFlyout>
+                            </DropDownButton.Flyout>
+                        </DropDownButton>
+                        <ProgressBar Value="{x:Bind ViewModel.MicrophoneLevel, Mode=OneWay}"
+                                     Maximum="1"
+                                     Height="3"
+                                     Foreground="{StaticResource StudioAccentBrightBrush}" />
+                    </StackPanel>
+
+                    <DropDownButton Content="{x:Bind ViewModel.SelectedSystemAudioLabel, Mode=OneWay}">
+                        <DropDownButton.Flyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem Text="Record system audio from all apps" />
+                                <MenuFlyoutItem Text="Record system audio from selected apps" />
+                                <MenuFlyoutSeparator />
+                                <MenuFlyoutItem Text="Don't record system audio" />
+                            </MenuFlyout>
+                        </DropDownButton.Flyout>
+                    </DropDownButton>
+
+                    <Rectangle Width="1" Height="26" Fill="{StaticResource StudioBorderSubtleBrush}" Margin="4,0" />
+
+                    <!-- Group 3: Utilities & Record -->
+                    <Button Content="Notes"
+                            Style="{StaticResource StudioSecondaryButtonStyle}"
+                            Command="{x:Bind ViewModel.OpenSpeakerNotesCommand}"
+                            ToolTipService.ToolTip="Open Speaker Notes teleprompter" />
+
+                    <Button Content="⚙"
+                            Style="{StaticResource StudioIconButtonStyle}"
+                            Command="{x:Bind ViewModel.OpenSettingsCommand}"
+                            ToolTipService.ToolTip="Recording settings" />
+
+                    <Button Content="Start recording"
+                            Style="{StaticResource StudioPrimaryButtonStyle}"
+                            Command="{x:Bind ViewModel.StartRecordingCommand}" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{x:Bind ViewModel.StatusNotice, Mode=OneWay}"
+                       Style="{StaticResource StudioCaptionTextStyle}"
+                       HorizontalAlignment="Center" />
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>ScreenStudio.App</RootNamespace>
+    <AssemblyName>ScreenStudio.App</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64;arm64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType>None</WindowsPackageType>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ScreenStudio.Core\ScreenStudio.Core.csproj" />
+    <ProjectReference Include="..\ScreenStudio.Editor\ScreenStudio.Editor.csproj" />
+    <ProjectReference Include="..\ScreenStudio.Effects\ScreenStudio.Effects.csproj" />
+    <ProjectReference Include="..\ScreenStudio.Capture\ScreenStudio.Capture.csproj" />
+    <ProjectReference Include="..\ScreenStudio.Audio\ScreenStudio.Audio.csproj" />
+    <ProjectReference Include="..\ScreenStudio.Camera\ScreenStudio.Camera.csproj" />
+    <ProjectReference Include="..\ScreenStudio.Rendering\ScreenStudio.Rendering.csproj" />
+    <ProjectReference Include="..\ScreenStudio.Export\ScreenStudio.Export.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+</Project>

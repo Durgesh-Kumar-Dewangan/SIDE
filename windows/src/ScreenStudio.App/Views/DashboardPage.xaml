@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="ScreenStudio.App.Views.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{StaticResource StudioCanvasVoidBrush}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Navigation Sidebar -->
+        <Border Grid.Column="0"
+                Background="{StaticResource StudioInspectorBrush}"
+                BorderBrush="{StaticResource StudioBorderSubtleBrush}"
+                BorderThickness="0,0,1,0"
+                Padding="16,28,16,16">
+            <StackPanel Spacing="8">
+                <TextBlock Text="Surface Studio"
+                           FontSize="17"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource StudioTextPrimaryBrush}"
+                           Margin="4,0,0,14" />
+
+                <Button Content="New Recording"
+                        Style="{StaticResource StudioPrimaryButtonStyle}"
+                        HorizontalAlignment="Stretch"
+                        Command="{x:Bind ViewModel.OpenRecordingBarCommand}" />
+
+                <Button Content="Open Editor Shell"
+                        Style="{StaticResource StudioSecondaryButtonStyle}"
+                        HorizontalAlignment="Stretch"
+                        Command="{x:Bind ViewModel.CreateAndOpenWorkspaceProjectCommand}" />
+
+                <Button Content="Speaker Notes"
+                        Style="{StaticResource StudioSecondaryButtonStyle}"
+                        HorizontalAlignment="Stretch"
+                        Command="{x:Bind ViewModel.OpenSpeakerNotesCommand}" />
+
+                <Rectangle Height="1"
+                           Fill="{StaticResource StudioBorderSubtleBrush}"
+                           Margin="0,10" />
+
+                <Button Content="Settings"
+                        Style="{StaticResource StudioSecondaryButtonStyle}"
+                        HorizontalAlignment="Stretch"
+                        Command="{x:Bind ViewModel.OpenSettingsCommand}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Main Project Browser Area -->
+        <Grid Grid.Column="1" Padding="32,28">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,18">
+                <TextBlock Text="Projects"
+                           FontSize="24"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource StudioTextPrimaryBrush}" />
+                <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
+                           Style="{StaticResource StudioCaptionTextStyle}" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" Margin="0,0,0,20">
+                <Button Content="Refresh Library"
+                        Style="{StaticResource StudioSecondaryButtonStyle}"
+                        Command="{x:Bind ViewModel.RefreshProjectsCommand}" />
+                <Button Content="Launch Recording Bar"
+                        Style="{StaticResource StudioPrimaryButtonStyle}"
+                        Command="{x:Bind ViewModel.OpenRecordingBarCommand}" />
+            </StackPanel>
+
+            <Border Grid.Row="2" Style="{StaticResource StudioCardBorderStyle}">
+                <StackPanel Spacing="12" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="460">
+                    <TextBlock Text="Studio Workspace (.wstudio)"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               Foreground="{StaticResource StudioTextPrimaryBrush}" />
+                    <TextBlock Text="Milestone 1 delivers the full solution architecture, pure core/editor/effects engines, unit tests, and the reference-matched WinUI 3 dark studio shell. Hardware screen/audio/camera recording begins in Milestones 2–3."
+                               Style="{StaticResource StudioCaptionTextStyle}"
+                               TextAlignment="Center" />
+                    <Button Content="Inspect Editor Shell"
+                            Style="{StaticResource StudioPrimaryButtonStyle}"
+                            HorizontalAlignment="Center"
+                            Command="{x:Bind ViewModel.CreateAndOpenWorkspaceProjectCommand}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>
